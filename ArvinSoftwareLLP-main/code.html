@@ -1,0 +1,1685 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arvin Software LLP — Thoughtfully Engineered Digital Products</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5B1EF6',
+        'on-primary': '#FFFFFF',
+        'primary-deep': '#3E0EC9',
+        'on-primary-deep': '#FFFFFF',
+        'primary-soft': '#E6DEFF',
+        'on-primary-soft': '#1D0061',
+        'navy-dark': '#0F132A',
+        'on-navy-dark': '#FFFFFF',
+        'navy-mid': '#161A31',
+        'on-navy-mid': '#FFFFFF',
+        'navy-muted': '#A6A9C7',
+        'surface': '#FFFFFF',
+        'on-surface': '#161A31',
+        'surface-subtle': '#F4EEFF',
+        'on-surface-subtle': '#161A31',
+        'on-surface-variant': '#595D78',
+        'outline': '#DEE0FF',
+        'outline-subtle': '#E6E0F0',
+        'outline-dark': '#41455F',
+        'lavender-glow': '#957DFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Sora"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'stat': ['"Sora"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'stat-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'stat-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    /* ========================================
+       Glassmorphism Design System
+       ======================================== */
+    :root {
+      --glass-blur: 28px;
+      --glass-blur-strong: 40px;
+      --glass-blur-soft: 20px;
+      --glass-radius: 20px;
+      --glass-radius-sm: 16px;
+      --glass-radius-lg: 24px;
+      --glass-transition: 300ms cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Light mode — crystal frosted glass */
+      --glass-bg: rgba(255, 255, 255, 0.55);
+      --glass-bg-hover: rgba(255, 255, 255, 0.68);
+      --glass-bg-strong: rgba(255, 255, 255, 0.72);
+      --glass-bg-soft: rgba(255, 255, 255, 0.38);
+      --glass-border: rgba(255, 255, 255, 0.65);
+      --glass-border-outer: rgba(91, 30, 246, 0.12);
+      --glass-highlight: rgba(255, 255, 255, 0.85);
+      --glass-shadow:
+        0 4px 24px rgba(15, 19, 42, 0.06),
+        0 12px 40px rgba(91, 30, 246, 0.08),
+        inset 0 1px 0 var(--glass-highlight),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+      --glass-shadow-hover:
+        0 8px 32px rgba(15, 19, 42, 0.1),
+        0 20px 48px rgba(91, 30, 246, 0.14),
+        inset 0 1px 0 var(--glass-highlight),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+      --glass-saturate: 1.4;
+
+      --nav-glass-bg: rgba(15, 19, 42, 0.42);
+      --nav-glass-border: rgba(255, 255, 255, 0.22);
+      --nav-glass-shadow:
+        0 8px 32px rgba(15, 19, 42, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+      --btn-primary-bg: linear-gradient(135deg, #6E32FF 0%, #5B1EF6 50%, #3E0EC9 100%);
+      --btn-primary-shadow:
+        0 4px 16px rgba(91, 30, 246, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+      --btn-secondary-bg: rgba(255, 255, 255, 0.12);
+      --btn-secondary-border: rgba(255, 255, 255, 0.3);
+
+      --input-glass-bg: rgba(255, 255, 255, 0.5);
+      --input-glass-border: rgba(91, 30, 246, 0.12);
+      --input-glass-focus-border: rgba(91, 30, 246, 0.45);
+
+      --page-bg: #F7F4FF;
+      --mesh-orb-1: rgba(91, 30, 246, 0.22);
+      --mesh-orb-2: rgba(149, 125, 255, 0.2);
+      --mesh-orb-3: rgba(62, 14, 201, 0.14);
+      --mesh-orb-4: rgba(230, 222, 255, 0.55);
+      --section-tint: rgba(244, 238, 255, 0.45);
+      --footer-glass-bg: rgba(15, 19, 42, 0.72);
+      --noise-opacity: 0.035;
+    }
+
+    .dark {
+      --glass-bg: rgba(22, 26, 49, 0.55);
+      --glass-bg-hover: rgba(30, 35, 68, 0.68);
+      --glass-bg-strong: rgba(22, 26, 49, 0.72);
+      --glass-bg-soft: rgba(22, 26, 49, 0.38);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --glass-border-outer: rgba(149, 125, 255, 0.18);
+      --glass-highlight: rgba(255, 255, 255, 0.12);
+      --glass-shadow:
+        0 4px 24px rgba(0, 0, 0, 0.35),
+        0 12px 40px rgba(91, 30, 246, 0.2),
+        inset 0 1px 0 var(--glass-highlight),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+      --glass-shadow-hover:
+        0 8px 32px rgba(0, 0, 0, 0.45),
+        0 20px 48px rgba(91, 30, 246, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+      --glass-saturate: 1.6;
+
+      --nav-glass-bg: rgba(15, 19, 42, 0.55);
+      --nav-glass-border: rgba(255, 255, 255, 0.12);
+      --nav-glass-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+      --btn-secondary-bg: rgba(255, 255, 255, 0.08);
+      --btn-secondary-border: rgba(255, 255, 255, 0.18);
+
+      --input-glass-bg: rgba(22, 26, 49, 0.55);
+      --input-glass-border: rgba(255, 255, 255, 0.1);
+      --input-glass-focus-border: rgba(149, 125, 255, 0.5);
+
+      --page-bg: #0A0D1C;
+      --mesh-orb-1: rgba(91, 30, 246, 0.35);
+      --mesh-orb-2: rgba(149, 125, 255, 0.28);
+      --mesh-orb-3: rgba(62, 14, 201, 0.25);
+      --mesh-orb-4: rgba(30, 19, 90, 0.5);
+      --section-tint: rgba(22, 26, 49, 0.4);
+      --footer-glass-bg: rgba(10, 13, 28, 0.8);
+      --noise-opacity: 0.05;
+    }
+
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    /* ========================================
+       Ambient Mesh Background
+       ======================================== */
+    body {
+      background-color: var(--page-bg);
+      position: relative;
+      isolation: isolate;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 60% at 10% 20%, var(--mesh-orb-1) 0%, transparent 55%),
+        radial-gradient(ellipse 70% 50% at 90% 10%, var(--mesh-orb-2) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 70% at 70% 80%, var(--mesh-orb-3) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 20% 85%, var(--mesh-orb-4) 0%, transparent 50%),
+        linear-gradient(160deg, #F7F4FF 0%, #EEE8FF 40%, #F4EEFF 70%, #EDE6FF 100%);
+      animation: mesh-drift 28s ease-in-out infinite alternate;
+    }
+
+    .dark body::before,
+    html.dark body::before,
+    body.dark::before {
+      background:
+        radial-gradient(ellipse 80% 60% at 10% 20%, var(--mesh-orb-1) 0%, transparent 55%),
+        radial-gradient(ellipse 70% 50% at 90% 10%, var(--mesh-orb-2) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 70% at 70% 80%, var(--mesh-orb-3) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 20% 85%, var(--mesh-orb-4) 0%, transparent 50%),
+        linear-gradient(160deg, #0A0D1C 0%, #0F132A 40%, #12163A 70%, #0A0D1C 100%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: var(--noise-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 180px 180px;
+    }
+
+    .bg-ambient-orbs {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-ambient-orbs .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      will-change: transform;
+      animation: orb-float 18s ease-in-out infinite alternate;
+    }
+
+    .bg-ambient-orbs .orb-1 {
+      width: 420px;
+      height: 420px;
+      top: -10%;
+      right: -5%;
+      background: rgba(91, 30, 246, 0.35);
+      animation-duration: 22s;
+    }
+
+    .bg-ambient-orbs .orb-2 {
+      width: 320px;
+      height: 320px;
+      bottom: 10%;
+      left: -8%;
+      background: rgba(149, 125, 255, 0.28);
+      animation-duration: 26s;
+      animation-delay: -4s;
+    }
+
+    .bg-ambient-orbs .orb-3 {
+      width: 260px;
+      height: 260px;
+      top: 40%;
+      left: 45%;
+      background: rgba(62, 14, 201, 0.2);
+      animation-duration: 20s;
+      animation-delay: -8s;
+    }
+
+    @keyframes mesh-drift {
+      0% { transform: scale(1) translate(0, 0); }
+      50% { transform: scale(1.04) translate(-1.5%, 1%); }
+      100% { transform: scale(1.02) translate(1%, -1.5%); }
+    }
+
+    @keyframes orb-float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, -30px) scale(1.08); }
+    }
+
+    @keyframes glass-shine {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    @keyframes reveal-up {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal {
+      animation: reveal-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .reveal-delay-1 { animation-delay: 80ms; }
+    .reveal-delay-2 { animation-delay: 160ms; }
+    .reveal-delay-3 { animation-delay: 240ms; }
+
+    /* ========================================
+       Reusable Glass Surfaces
+       ======================================== */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+      border: 1px solid var(--glass-border);
+      border-radius: var(--glass-radius);
+      box-shadow: var(--glass-shadow);
+      position: relative;
+      transition:
+        background var(--glass-transition),
+        box-shadow var(--glass-transition),
+        transform var(--glass-transition),
+        border-color var(--glass-transition);
+    }
+
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .glass,
+      .glass-strong,
+      .glass-nav,
+      .glass-panel,
+      .glass-input,
+      .glass-btn-secondary {
+        background: rgba(255, 255, 255, 0.92);
+      }
+      .dark .glass,
+      .dark .glass-strong,
+      .dark .glass-nav,
+      .dark .glass-panel,
+      .dark .glass-input,
+      .dark .glass-btn-secondary {
+        background: rgba(22, 26, 49, 0.94);
+      }
+    }
+
+    .glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.45) 0%,
+        rgba(255, 255, 255, 0.08) 40%,
+        transparent 55%,
+        rgba(91, 30, 246, 0.06) 100%
+      );
+      opacity: 0.7;
+      transition: opacity var(--glass-transition);
+    }
+
+    .glass:hover {
+      background: var(--glass-bg-hover);
+      box-shadow: var(--glass-shadow-hover);
+      transform: translateY(-3px);
+      border-color: rgba(149, 125, 255, 0.35);
+    }
+
+    .glass:hover::before {
+      opacity: 1;
+    }
+
+    .glass-strong {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(var(--glass-blur-strong)) saturate(var(--glass-saturate));
+      -webkit-backdrop-filter: blur(var(--glass-blur-strong)) saturate(var(--glass-saturate));
+      border: 1px solid var(--glass-border);
+      border-radius: var(--glass-radius-lg);
+      box-shadow: var(--glass-shadow);
+      position: relative;
+      transition:
+        background var(--glass-transition),
+        box-shadow var(--glass-transition),
+        transform var(--glass-transition),
+        border-color var(--glass-transition);
+    }
+
+    .glass-strong::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.5) 0%,
+        rgba(255, 255, 255, 0.1) 35%,
+        transparent 60%
+      );
+      opacity: 0.65;
+    }
+
+    .glass-strong:hover {
+      background: var(--glass-bg-hover);
+      box-shadow: var(--glass-shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    .glass-panel {
+      background: var(--glass-bg-soft);
+      backdrop-filter: blur(var(--glass-blur-soft)) saturate(var(--glass-saturate));
+      -webkit-backdrop-filter: blur(var(--glass-blur-soft)) saturate(var(--glass-saturate));
+      border: 1px solid var(--glass-border);
+      border-radius: var(--glass-radius-sm);
+      box-shadow: var(--glass-shadow);
+      transition:
+        background var(--glass-transition),
+        box-shadow var(--glass-transition),
+        transform var(--glass-transition),
+        border-color var(--glass-transition);
+    }
+
+    .glass-panel:hover {
+      background: var(--glass-bg);
+      box-shadow: var(--glass-shadow-hover);
+      transform: translateY(-3px);
+      border-color: rgba(149, 125, 255, 0.3);
+    }
+
+    /* Plain header — white bar */
+    .glass-nav {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .glass-nav.scrolled {
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .nav-link {
+      position: relative;
+      transition: color 250ms ease, opacity 250ms ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 1.5px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, transparent, rgba(230, 222, 255, 0.9), transparent);
+      transform: scaleX(0);
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    /* Primary CTA — brand gradient glass */
+    .glass-btn-primary {
+      background: var(--btn-primary-bg);
+      background-size: 160% 160%;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: var(--btn-primary-shadow);
+      position: relative;
+      overflow: hidden;
+      transition:
+        transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-position 400ms ease;
+    }
+
+    .glass-btn-primary::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.28) 45%,
+        transparent 70%
+      );
+      transform: translateX(-120%);
+      transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-btn-primary:hover {
+      transform: translateY(-2px);
+      background-position: 100% 50%;
+      box-shadow:
+        0 8px 24px rgba(91, 30, 246, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+    }
+
+    .glass-btn-primary:hover::before {
+      transform: translateX(120%);
+    }
+
+    .glass-btn-primary:active {
+      transform: translateY(0);
+    }
+
+    /* Secondary glass button */
+    .glass-btn-secondary {
+      background: var(--btn-secondary-bg);
+      backdrop-filter: blur(16px) saturate(1.3);
+      -webkit-backdrop-filter: blur(16px) saturate(1.3);
+      border: 1px solid var(--btn-secondary-border);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        0 2px 12px rgba(15, 19, 42, 0.12);
+      transition:
+        background 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.45);
+      transform: translateY(-2px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 6px 20px rgba(15, 19, 42, 0.18);
+    }
+
+    .glass-btn-secondary-light {
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(16px) saturate(1.3);
+      -webkit-backdrop-filter: blur(16px) saturate(1.3);
+      border: 1px solid rgba(91, 30, 246, 0.15);
+      color: #161A31;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.7),
+        0 2px 12px rgba(91, 30, 246, 0.08);
+      transition:
+        background 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-btn-secondary-light:hover {
+      background: rgba(255, 255, 255, 0.7);
+      border-color: rgba(91, 30, 246, 0.28);
+      transform: translateY(-2px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        0 8px 24px rgba(91, 30, 246, 0.14);
+    }
+
+    /* Form inputs */
+    .glass-input {
+      background: var(--input-glass-bg) !important;
+      backdrop-filter: blur(16px) saturate(1.2);
+      -webkit-backdrop-filter: blur(16px) saturate(1.2);
+      border: 1px solid var(--input-glass-border) !important;
+      border-radius: 14px !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transition:
+        border-color 250ms ease,
+        box-shadow 250ms ease,
+        background 250ms ease;
+    }
+
+    .glass-input:focus {
+      border-color: var(--input-glass-focus-border) !important;
+      box-shadow:
+        0 0 0 3px rgba(91, 30, 246, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.7) !important;
+    }
+
+    .dark .glass-input:focus {
+      background: rgba(30, 35, 68, 0.75) !important;
+    }
+
+    /* Icon chips */
+    .glass-icon {
+      background: rgba(230, 222, 255, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.7),
+        0 2px 8px rgba(91, 30, 246, 0.1);
+    }
+
+    /* Hero — background image (purple replaced) */
+    .hero-surface {
+      position: relative;
+      overflow: clip;
+      background: #0F132A;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-media-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-bg-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      opacity: 0.35;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(15, 19, 42, 0.55) 0%,
+        rgba(15, 19, 42, 0.18) 45%,
+        rgba(15, 19, 42, 0.4) 100%
+      );
+    }
+
+    .art-stripes {
+      background-color: #111533;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.06) 0px,
+        rgba(255, 255, 255, 0.06) 8px,
+        transparent 8px,
+        transparent 18px
+      );
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18) !important;
+      box-shadow:
+        0 12px 40px rgba(15, 19, 42, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+      transition: transform var(--glass-transition), box-shadow var(--glass-transition);
+    }
+
+    .art-stripes:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 18px 48px rgba(15, 19, 42, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+    }
+
+    .art-sphere {
+      background: linear-gradient(135deg, #CABEFF 0%, #7B58FF 55%, #320099 100%);
+    }
+
+    .art-indigo-gradient {
+      background: linear-gradient(155deg, #161A42 0%, #2D1878 55%, #5B1EF6 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      box-shadow:
+        0 16px 48px rgba(62, 14, 201, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+      transition: transform var(--glass-transition), box-shadow var(--glass-transition);
+    }
+
+    .art-indigo-gradient:hover {
+      transform: translateY(-4px);
+    }
+
+    .glass-card .art-indigo-gradient,
+    .glass-card .art-indigo-gradient:hover {
+      transform: none;
+      border: 0 !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+
+    .art-conic-burst {
+      background:
+        radial-gradient(circle at 65% 45%, rgba(149, 125, 255, 0.85) 0%, rgba(91, 30, 246, 0.5) 28%, rgba(15, 19, 42, 0.95) 75%),
+        conic-gradient(from 210deg at 65% 45%, #0F132A 0deg, #4900D5 110deg, #0F132A 220deg, #5B1EF6 320deg, #0F132A 360deg);
+    }
+
+    /* Project card thumbnails */
+    .project-thumb {
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-card:hover .project-thumb img {
+      transform: scale(1.06);
+    }
+
+    /* About section — asymmetric image collage */
+    .about-collage {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      width: 100%;
+      height: 520px;
+    }
+
+    .about-collage-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .about-collage-col .collage-tall {
+      flex: 3 1 0;
+    }
+
+    .about-collage-col .collage-short {
+      flex: 2 1 0;
+    }
+
+    .collage-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      min-height: 0;
+      border: 1px solid rgba(91, 30, 246, 0.14);
+      box-shadow:
+        0 10px 26px rgba(91, 30, 246, 0.12),
+        0 2px 8px rgba(15, 19, 42, 0.06);
+      transition: transform var(--glass-transition), box-shadow var(--glass-transition);
+    }
+
+    .collage-card:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 16px 36px rgba(91, 30, 246, 0.18),
+        0 4px 12px rgba(15, 19, 42, 0.08);
+    }
+
+    .collage-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .collage-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(15, 19, 42, 0) 45%,
+        rgba(15, 19, 42, 0.85) 100%
+      );
+      pointer-events: none;
+    }
+
+    .collage-label {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      right: 14px;
+      z-index: 2;
+      font-family: "Sora", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .collage-label::after {
+      content: "";
+      display: block;
+      width: 32px;
+      height: 2px;
+      background: #957DFF;
+      border-radius: 1px;
+      margin-top: 6px;
+    }
+
+    .collage-card--center {
+      border-radius: 22px;
+    }
+
+    @media (max-width: 1023px) {
+      .about-collage {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        height: auto;
+      }
+
+      .about-collage-col {
+        display: contents;
+      }
+
+      .collage-card {
+        height: 200px;
+      }
+
+      .collage-card--center {
+        grid-column: span 2;
+        height: 280px;
+        order: -1;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .about-collage {
+        grid-template-columns: 1fr;
+      }
+
+      .collage-card {
+        height: 170px;
+      }
+
+      .collage-card--center {
+        grid-column: auto;
+        height: 230px;
+      }
+    }
+
+    .art-violet-card {
+      background: linear-gradient(145deg, rgba(110, 50, 255, 0.85) 0%, rgba(91, 30, 246, 0.9) 55%, rgba(66, 12, 212, 0.95) 100%);
+      backdrop-filter: blur(20px) saturate(1.4);
+      -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow:
+        0 12px 40px rgba(91, 30, 246, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .results-band {
+      background: linear-gradient(125deg, #5B1EF6 0%, #5018E8 60%, #4410D4 100%);
+    }
+
+    /* Product / service cards */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+      border: 1px solid var(--glass-border);
+      border-radius: var(--glass-radius);
+      box-shadow: var(--glass-shadow);
+      overflow: hidden;
+      position: relative;
+      transition:
+        background var(--glass-transition),
+        box-shadow var(--glass-transition),
+        transform var(--glass-transition),
+        border-color var(--glass-transition);
+    }
+
+    .glass-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(
+        160deg,
+        rgba(255, 255, 255, 0.4) 0%,
+        transparent 40%,
+        transparent 70%,
+        rgba(91, 30, 246, 0.05) 100%
+      );
+      opacity: 0.6;
+      transition: opacity var(--glass-transition);
+    }
+
+    .glass-card:hover {
+      background: var(--glass-bg-hover);
+      transform: translateY(-4px);
+      border-color: rgba(149, 125, 255, 0.35);
+      box-shadow: var(--glass-shadow-hover);
+    }
+
+    .glass-card:hover::after {
+      opacity: 1;
+    }
+
+    .glass-card-featured {
+      backdrop-filter: blur(24px) saturate(1.5);
+      -webkit-backdrop-filter: blur(24px) saturate(1.5);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--glass-radius);
+      box-shadow:
+        0 16px 48px rgba(62, 14, 201, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform var(--glass-transition), box-shadow var(--glass-transition);
+    }
+
+    .glass-card-featured:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 22px 56px rgba(62, 14, 201, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .section-glass {
+      background: var(--section-tint);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-color: rgba(91, 30, 246, 0.08) !important;
+    }
+
+    .section-clear {
+      background: transparent !important;
+    }
+
+    .glass-footer {
+      background: var(--footer-glass-bg);
+      backdrop-filter: blur(var(--glass-blur-strong)) saturate(1.3);
+      -webkit-backdrop-filter: blur(var(--glass-blur-strong)) saturate(1.3);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      position: relative;
+    }
+
+    .glass-footer::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(149, 125, 255, 0.4), transparent);
+    }
+
+    .pill-glass {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .contact-info-row {
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      transition: background 250ms ease, transform 250ms ease;
+    }
+
+    .contact-info-row:hover {
+      background: rgba(255, 255, 255, 0.65);
+      transform: translateX(4px);
+    }
+
+    /* Site navbar — floats over hero */
+    .site-nav {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      width: 90%;
+      max-width: 1240px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      backdrop-filter: blur(18px) saturate(1.3);
+      -webkit-backdrop-filter: blur(18px) saturate(1.3);
+      border: 1px solid rgba(91, 30, 246, 0.1);
+      border-radius: 24px;
+      box-shadow:
+        0 10px 34px rgba(15, 19, 42, 0.1),
+        0 2px 10px rgba(91, 30, 246, 0.06);
+      transition: box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .site-nav.scrolled {
+      box-shadow:
+        0 16px 44px rgba(15, 19, 42, 0.16),
+        0 4px 16px rgba(91, 30, 246, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .site-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 12px 28px;
+    }
+
+    .site-nav-logo {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .site-nav-logo img {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .site-nav-links {
+      display: none;
+      align-items: center;
+      gap: clamp(18px, 2.6vw, 32px);
+    }
+
+    .site-nav-link {
+      font-family: "Lato", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      color: #41455F;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 200ms ease;
+    }
+
+    .site-nav-link:hover,
+    .site-nav-link:focus-visible {
+      color: #5B1EF6;
+    }
+
+    .site-nav-cta {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .site-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .site-nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(91, 30, 246, 0.15);
+      background: rgba(230, 222, 255, 0.4);
+      color: #161A31;
+      cursor: pointer;
+      transition: background 200ms ease, border-color 200ms ease;
+    }
+
+    .site-nav-toggle:hover {
+      background: rgba(230, 222, 255, 0.7);
+      border-color: rgba(91, 30, 246, 0.3);
+    }
+
+    .site-nav-toggle .material-symbols-outlined {
+      font-size: 26px;
+    }
+
+    .site-nav-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.98);
+      border: 1px solid rgba(91, 30, 246, 0.1);
+      border-radius: 20px;
+      box-shadow: 0 18px 44px rgba(15, 19, 42, 0.16);
+    }
+
+    .site-nav-menu.open {
+      display: flex;
+    }
+
+    .site-nav-menu .site-nav-link {
+      display: block;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 15px;
+    }
+
+    .site-nav-menu .site-nav-link:hover,
+    .site-nav-menu .site-nav-link:focus-visible {
+      background: rgba(230, 222, 255, 0.45);
+    }
+
+    .site-nav-menu .site-nav-cta {
+      display: flex;
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px 20px;
+    }
+
+    .dark .site-nav {
+      background: #161A31;
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .dark .site-nav-link {
+      color: #DADCEF;
+    }
+
+    .dark .site-nav-link:hover,
+    .dark .site-nav-link:focus-visible {
+      color: #957DFF;
+    }
+
+    .dark .site-nav-menu {
+      background: rgba(22, 26, 49, 0.98);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .dark .site-nav-menu .site-nav-link:hover,
+    .dark .site-nav-menu .site-nav-link:focus-visible {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    @media (min-width: 900px) {
+      .site-nav-links {
+        display: flex;
+      }
+
+      .site-nav-cta {
+        display: inline-flex;
+      }
+
+      .site-nav-toggle {
+        display: none;
+      }
+    }
+
+    .logo-glass {
+      background: transparent !important;
+      border-radius: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .glass:hover,
+      .glass-card:hover,
+      .glass-panel:hover,
+      .glass-strong:hover,
+      .glass-card-featured:hover,
+      .art-stripes:hover,
+      .art-indigo-gradient:hover,
+      .glass-btn-primary:hover,
+      .glass-btn-secondary:hover,
+      .glass-btn-secondary-light:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-transparent text-on-surface font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Hero & Header Band -->
+  <div class="hero-surface text-on-navy-dark">
+    <div class="hero-media-layer" aria-hidden="true">
+      <img class="hero-bg-image" src="hero.png" alt="">
+      <div class="hero-scrim"></div>
+    </div>
+
+    <!-- Site Navbar -->
+    <header id="site-nav" class="site-nav">
+    <div class="site-nav-inner">
+      <a href="#top" class="site-nav-logo" aria-label="Arvin Software LLP — back to top">
+        <img src="Logo1.png" alt="Arvin Software LLP Logo">
+      </a>
+      <nav class="site-nav-links" aria-label="Primary">
+        <a href="#about" class="site-nav-link">About us</a>
+        <a href="#work" class="site-nav-link">Our Work</a>
+        <a href="#services" class="site-nav-link">Services</a>
+        <a href="#contact" class="site-nav-link">Contact</a>
+      </nav>
+      <div class="site-nav-actions">
+        <a href="#contact" class="glass-btn-primary site-nav-cta rounded-full px-7 py-3 font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lavender-glow">
+          <span class="relative z-10 font-label text-label-lg">Get in Touch</span>
+        </a>
+        <button id="nav-toggle" class="site-nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+    <div id="nav-menu" class="site-nav-menu">
+      <a href="#about" class="site-nav-link">About</a>
+      <a href="#work" class="site-nav-link">Our Work</a>
+      <a href="#services" class="site-nav-link">Services</a>
+      <a href="#contact" class="site-nav-link">Contact</a>
+      <a href="#contact" class="glass-btn-primary site-nav-cta rounded-full font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lavender-glow">
+        <span class="relative z-10 font-label text-label-lg">Get in Touch</span>
+      </a>
+    </div>
+    </header>
+
+    <section id="top" class="relative z-10 max-w-[1140px] mx-auto px-gutter-xl pt-52 pb-40 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <!-- Left Hero Copy -->
+      <div class="lg:col-span-6 flex flex-col items-start reveal">
+        <p class="font-body text-body-sm text-navy-muted mb-gutter-md tracking-wide uppercase" data-design-text-token="body-sm">
+          <!-- Arvin Software LLP -->
+        </p>
+
+        <!-- COMPONENT: typography-display -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-navy-dark text-balance mb-gutter-md">
+          Good ideas deserve better technology.
+        </h1>
+
+        <!-- COMPONENT: typography-body -->
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-[#DADCEF] text-pretty max-w-lg mb-gutter-xl">
+          We turn business challenges into thoughtfully engineered digital products. From platforms that connect people to systems that bring operations together, we build technology with a clear purpose: making things work better.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <!-- COMPONENT: button-primary -->
+          <a href="#work" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="glass-btn-primary inline-flex items-center justify-center rounded-full px-gutter-lg py-gutter-sm font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lavender-glow">
+            <span class="relative z-10 font-label text-label-lg" data-design-text-token="label-lg">Explore Our Work</span>
+          </a>
+
+          <!-- COMPONENT: button-secondary-dark -->
+          <!-- <a href="#contact" data-component-id="button-secondary-dark" data-component-type="button" data-component-variant="secondary" class="glass-btn-secondary inline-flex items-center justify-center rounded-full text-on-navy-dark px-gutter-lg py-gutter-sm font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lavender-glow">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Get in Touch</span>
+          </a> -->
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <main>
+    <!-- Our Work Strip (overlapping Hero & About) -->
+    <section id="work" aria-label="Our work" class="relative z-10 -mt-24 max-w-[1140px] mx-auto px-gutter-xl">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
+        <a href="#work" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="glass-card flex flex-col text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div class="project-thumb h-28 w-full">
+            <img src="project-wow.jpeg" alt="Bus Booking and Transportation Platform" loading="lazy">
+          </div>
+          <div class="relative z-10 p-gutter-md flex items-center">
+            <h2 class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Bus Booking &amp; Transportation Platform</h2>
+          </div>
+        </a>
+
+        <a href="#work" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="glass-card flex flex-col text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div class="project-thumb h-28 w-full">
+            <img src="project-sop.jpeg" alt="SOP Management Web Application dashboard" loading="lazy">
+          </div>
+          <div class="relative z-10 p-gutter-md flex items-center">
+            <h2 class="font-label text-label-md text-on-surface" data-design-text-token="label-md">SOP Management Web Application</h2>
+          </div>
+        </a>
+
+        
+
+        <a href="#services" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="art-violet-card flex flex-col justify-end rounded-xl text-on-primary p-gutter-md min-h-[164px] transition-transform duration-300 ease-out hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lavender-glow">
+          <span class="font-label text-label-md text-on-primary" data-design-text-token="label-md">Explore Our Work →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="section-clear py-section-lg relative">
+      <div class="bg-ambient-orbs opacity-60" aria-hidden="true">
+        <div class="orb orb-2" style="top: auto; bottom: -20%; left: 60%; width: 280px; height: 280px;"></div>
+      </div>
+      <div class="relative z-10 max-w-[1140px] mx-auto px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6 flex flex-col items-start">
+          <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary mb-gutter-sm">
+            ABOUT US
+          </span>
+
+          <h2 class="font-headline text-headline-lg text-on-surface text-balance mb-gutter-md" data-design-text-token="headline-lg">
+            We see the problem. We build the solution.
+          </h2>
+
+          <p class="font-body text-body-md text-on-surface-variant text-pretty mb-gutter-md" data-design-text-token="body-md">
+            At Arvin Software LLP, we build software around real-world business needs. We bring together thoughtful engineering, practical problem-solving, and an understanding of how businesses operate to create digital products that make a difference.
+          </p>
+
+          <p class="font-body text-body-md text-on-surface-variant text-pretty mb-gutter-lg" data-design-text-token="body-md">
+            From simplifying the way people travel to bringing structure to business operations, our work begins with one question:
+            <strong class="font-bold text-primary">How can technology make this better?</strong>
+          </p>
+
+          <ul class="w-full grid grid-cols-1 sm:grid-cols-2 gap-x-gutter-lg gap-y-gutter-sm mb-gutter-xl">
+            <li class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface-variant">
+              <span class="material-symbols-outlined text-label-md text-primary" aria-hidden="true">check</span>
+              <span data-design-text-token="body-md">Built Around Real Needs</span>
+            </li>
+            <li class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface-variant">
+              <span class="material-symbols-outlined text-label-md text-primary" aria-hidden="true">check</span>
+              <span data-design-text-token="body-md">Thoughtful by Design</span>
+            </li>
+            <li class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface-variant sm:col-span-2">
+              <span class="material-symbols-outlined text-label-md text-primary" aria-hidden="true">check</span>
+              <span data-design-text-token="body-md">Made to Scale</span>
+            </li>
+          </ul>
+
+          <a href="#services" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="glass-btn-primary inline-flex items-center justify-center rounded-full px-gutter-lg py-gutter-sm font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lavender-glow">
+            <span class="relative z-10 font-label text-label-lg" data-design-text-token="label-lg">Our Services</span>
+          </a>
+        </div>
+
+        <!-- Right — asymmetric image collage -->
+        <div class="lg:col-span-6 flex items-center justify-start lg:justify-end w-full">
+          <div class="about-collage max-w-[560px] ml-auto">
+            <div class="about-collage-col">
+              <figure class="collage-card collage-tall">
+                <img src="bo1.png" alt="Business operations software interface" loading="lazy">
+                <figcaption class="collage-label">
+                  Business Operations
+                </figcaption>
+              </figure>
+              <figure class="collage-card collage-short">
+                <img src="wf1.png" alt="Workflow automation concept" loading="lazy">
+                <figcaption class="collage-label">
+                  Workflow Automation
+                </figcaption>
+              </figure>
+            </div>
+
+            <figure class="collage-card collage-card--center">
+              <img src="dps1.png" alt="Arvin Software LLP digital product studio" loading="lazy">
+              <figcaption class="collage-label">
+                Digital Product Studio
+              </figcaption>
+            </figure>
+
+            <div class="about-collage-col">
+              <figure class="collage-card collage-tall">
+                <img src="sm1.png" alt="Smart mobility and bus booking platform" loading="lazy">
+                <figcaption class="collage-label">
+                  Smart Mobility
+                </figcaption>
+              </figure>
+              <figure class="collage-card collage-short">
+                <img src="tc.png" alt="Team collaboration concept" loading="lazy">
+                <figcaption class="collage-label">
+                  Team Collaboration
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section-glass py-section-lg border-t border-b">
+      <div class="max-w-[1140px] mx-auto px-gutter-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end mb-gutter-xl">
+          <div class="lg:col-span-7">
+            <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-sm" class="block font-label text-label-sm uppercase text-primary mb-gutter-sm">
+              OUR SERVICES
+            </span>
+            <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              From the first idea to final interface.
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Great software isn't just about writing code. It's about understanding what needs to work, who it needs to work for, and how to make the entire experience better.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Featured Service Card -->
+          <article class="lg:col-span-5 art-indigo-gradient glass-card-featured relative overflow-hidden p-gutter-xl text-on-navy-dark flex flex-col justify-between">
+            <div class="absolute -top-8 -right-8 w-40 h-40 rounded-full bg-surface/10"></div>
+            <div class="relative z-10">
+              <div class="pill-glass inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-gutter-xs mb-gutter-lg">
+                <span class="material-symbols-outlined text-label-md text-primary-soft" aria-hidden="true">code</span>
+                <span class="font-label text-label-sm uppercase text-primary-soft" data-design-text-token="label-sm">Custom Build</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-on-navy-dark mb-gutter-sm" data-design-text-token="headline-sm">
+                Custom Software Development
+              </h3>
+              <p class="font-body text-body-md text-primary-soft text-pretty mb-gutter-sm" data-design-text-token="body-md">
+                Software that fits the way you work.
+              </p>
+              <p class="font-body text-body-md text-navy-muted text-pretty mb-gutter-lg" data-design-text-token="body-md">
+                We develop tailored software solutions around your business logic, processes, and goals. No unnecessary complexity, just technology built to solve the right problems.
+              </p>
+            </div>
+
+            <ul class="relative z-10 flex flex-col gap-gutter-sm pt-gutter-lg border-t border-on-navy-dark/15">
+              <li class="flex items-center gap-gutter-sm font-body text-body-sm text-on-navy-dark">
+                <span class="material-symbols-outlined text-label-md text-primary-soft" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm">Built around your business logic</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm font-body text-body-sm text-on-navy-dark">
+                <span class="material-symbols-outlined text-label-md text-primary-soft" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm">Practical, purposeful engineering</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm font-body text-body-sm text-on-navy-dark">
+                <span class="material-symbols-outlined text-label-md text-primary-soft" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm">No unnecessary complexity</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Right Bento Stack -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg items-stretch">
+            <article class="glass-card text-on-surface p-gutter-lg flex flex-col justify-between">
+              <div class="relative z-10">
+                <div class="glass-icon w-10 h-10 rounded-xl text-on-primary-soft flex items-center justify-center mb-gutter-md">
+                  <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">web</span>
+                </div>
+                <h3 class="font-title text-title-md text-on-surface mb-gutter-xs" data-design-text-token="title-md">Web Application Development</h3>
+                <p class="font-body text-body-sm text-primary mb-gutter-xs" data-design-text-token="body-sm">The right experience makes all the difference.</p>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  We create intuitive, responsive web applications that bring functionality and usability together, giving your users a better way to interact with your business.
+                </p>
+              </div>
+            </article>
+
+            <article class="glass-card text-on-surface p-gutter-lg flex flex-col justify-between">
+              <div class="relative z-10">
+                <div class="glass-icon w-10 h-10 rounded-xl text-on-primary-soft flex items-center justify-center mb-gutter-md">
+                  <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">dashboard</span>
+                </div>
+                <h3 class="font-title text-title-md text-on-surface mb-gutter-xs" data-design-text-token="title-md">Business Management Systems</h3>
+                <p class="font-body text-body-sm text-primary mb-gutter-xs" data-design-text-token="body-sm">Bring order to the way business gets done.</p>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  We develop structured digital systems that help businesses organize information, standardize processes, and manage operations with greater clarity.
+                </p>
+              </div>
+            </article>
+
+            <article class="sm:col-span-2 glass-card text-on-surface p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg">
+              <div class="relative z-10 flex items-start gap-gutter-md">
+                <div class="glass-icon w-10 h-10 shrink-0 rounded-xl text-on-primary-soft flex items-center justify-center">
+                  <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">lightbulb</span>
+                </div>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface mb-gutter-xs" data-design-text-token="title-md">Digital Product Development</h3>
+                  <p class="font-body text-body-sm text-primary mb-gutter-xs" data-design-text-token="body-sm">Have an idea? Let's give it a working form.</p>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    We transform concepts into functional digital products through thoughtful planning, design, and engineering.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="section-clear py-section-lg relative">
+      <div class="bg-ambient-orbs opacity-50" aria-hidden="true">
+        <div class="orb orb-1" style="top: 20%; right: -10%; width: 360px; height: 360px;"></div>
+        <div class="orb orb-3" style="bottom: -10%; left: 10%; width: 240px; height: 240px;"></div>
+      </div>
+      <div class="relative z-10 max-w-[1140px] mx-auto px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <!-- Left Contact Details -->
+        <div class="lg:col-span-5 flex flex-col items-start">
+          <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-sm" class="block font-label text-label-sm uppercase text-primary mb-gutter-sm">
+            CONTACT US
+          </span>
+          <h2 class="font-headline text-headline-lg text-on-surface text-balance mb-gutter-md" data-design-text-token="headline-lg">
+            Have something in mind?
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty mb-gutter-xl" data-design-text-token="body-md">
+            Tell us what you're working on. Let's build something meaningful together.
+          </p>
+
+          <div class="flex flex-col gap-gutter-md w-full pt-gutter-lg border-t border-outline-subtle/60">
+            <div class="contact-info-row flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">mail</span>
+              <a href="mailto:arvinsoftwarellp@gmail.com" class="hover:text-primary transition-colors duration-300" data-design-text-token="body-md">arvinsoftwarellp@gmail.com</a>
+            </div>
+            <div class="contact-info-row flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">call</span>
+              <span data-design-text-token="body-md">8019813438</span>
+            </div>
+            <div class="contact-info-row flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">location_on</span>
+              <span data-design-text-token="body-md">NO 246/3, Balaji Service Station, 9th main road, Banasawadi, Bengaluru district, Bengaluru Urban, Karnataka, 560043</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Contact Form Card -->
+        <div class="lg:col-span-7 flex justify-start lg:justify-end">
+          <article class="glass-strong w-full max-w-lg text-on-surface p-gutter-xl">
+            <header class="relative z-10 mb-gutter-lg">
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Send an Inquiry</h3>
+            </header>
+
+            <form action="#" method="post" class="relative z-10 flex flex-col gap-gutter-md" onsubmit="event.preventDefault();">
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="block">
+                <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Your Name</span>
+                <input type="text" name="name" placeholder="Your Name" class="glass-input w-full px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none">
+              </label>
+
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="block">
+                <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Email Address</span>
+                <input type="email" name="email" inputmode="email" placeholder="Email Address" class="glass-input w-full px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none">
+              </label>
+
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="block">
+                <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Phone Number</span>
+                <input type="tel" name="phone" inputmode="tel" placeholder="Phone Number" class="glass-input w-full px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none">
+              </label>
+
+              <!-- COMPONENT: input-field-textarea -->
+              <label data-component-id="input-field-textarea" data-component-type="input-field" data-component-variant="textarea" class="block">
+                <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Tell Us About Your Project</span>
+                <textarea name="message" rows="3" placeholder="Tell Us About Your Project" class="glass-input w-full px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none"></textarea>
+              </label>
+
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="glass-btn-primary w-full inline-flex items-center justify-center rounded-full px-gutter-lg py-gutter-sm font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lavender-glow mt-gutter-xs">
+                <span class="relative z-10 font-label text-label-lg" data-design-text-token="label-lg">Send Inquiry</span>
+              </button>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="glass-footer text-on-navy-dark py-section">
+    <div class="relative z-10 max-w-[1140px] mx-auto px-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+      <div class="md:col-span-5">
+        <a href="#top" class="inline-flex items-center justify-center rounded-xl mb-gutter-sm" aria-label="Arvin Software LLP — back to top">
+          <img src="LOgoF.png" alt="Arvin Software LLP Logo" class="w-[200px] max-w-full h-auto object-contain">
+        </a>
+        <p class="font-body text-body-sm text-navy-muted max-w-xs mb-gutter-sm" data-design-text-token="body-sm">
+          We make technology make sense.
+        </p>
+        <p class="font-body text-body-sm text-navy-muted max-w-xs" data-design-text-token="body-sm">
+          Clear thinking. Purposeful engineering. Software that works the way it should.
+        </p>
+      </div>
+
+      <div class="md:col-span-2">
+        <h3 class="font-label text-label-md text-on-navy-dark mb-gutter-md" data-design-text-token="label-md">Company</h3>
+        <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-navy-muted">
+          <li><a href="#about" class="hover:text-on-navy-dark transition-colors duration-300" data-design-text-token="body-sm">About Us</a></li>
+          <li><a href="#services" class="hover:text-on-navy-dark transition-colors duration-300" data-design-text-token="body-sm">Our Services</a></li>
+          <li><a href="#work" class="hover:text-on-navy-dark transition-colors duration-300" data-design-text-token="body-sm">Our Work</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-2">
+        <h3 class="font-label text-label-md text-on-navy-dark mb-gutter-md" data-design-text-token="label-md">Projects</h3>
+        <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-navy-muted">
+          <li><a href="#work" class="hover:text-on-navy-dark transition-colors duration-300" data-design-text-token="body-sm">SOP Management Web Application</a></li>
+          <li><a href="#work" class="hover:text-on-navy-dark transition-colors duration-300" data-design-text-token="body-sm">Bus Booking &amp; Transportation Platform</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-3">
+        <h3 class="font-label text-label-md text-on-navy-dark mb-gutter-md" data-design-text-token="label-md">Connect</h3>
+        <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-navy-muted">
+          <li><a href="mailto:arvinsoftwarellp@gmail.com" class="hover:text-on-navy-dark transition-colors duration-300" data-design-text-token="body-sm">arvinsoftwarellp@gmail.com</a></li>
+          <li data-design-text-token="body-sm">8019813438</li>
+          <li data-design-text-token="body-sm">NO 246/3, Balaji Service Station, 9th main road, Banasawadi, Bengaluru district, Bengaluru Urban, Karnataka, 560043</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="relative z-10 max-w-[1140px] mx-auto px-gutter-xl mt-gutter-xl pt-gutter-lg border-t border-white/10">
+      <p class="font-body text-body-sm text-navy-muted" data-design-text-token="body-sm">
+        © 2026 Arvin Software LLP. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var nav = document.getElementById('site-nav');
+      if (!nav) return;
+
+      var onScroll = function () {
+        if (window.scrollY > 24) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      };
+
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      var toggle = document.getElementById('nav-toggle');
+      var menu = document.getElementById('nav-menu');
+      if (toggle && menu) {
+        var setMenu = function (open) {
+          menu.classList.toggle('open', open);
+          toggle.setAttribute('aria-expanded', String(open));
+          var icon = toggle.querySelector('.material-symbols-outlined');
+          if (icon) icon.textContent = open ? 'close' : 'menu';
+        };
+        toggle.addEventListener('click', function () {
+          setMenu(!menu.classList.contains('open'));
+        });
+        menu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () { setMenu(false); });
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') setMenu(false);
+        });
+      }
+    })();
+  </script>
+
+</body></html>
