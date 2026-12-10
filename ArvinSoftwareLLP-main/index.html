@@ -95,6 +95,79 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
+
+
+
+.contact-info-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact-icon {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  flex: 0 0 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  line-height: 1;
+  color: #6425ff;
+}
+
+.address-row {
+  align-items: flex-start;
+}
+
+.address-icon {
+  margin-top: 2px;
+}
+
+.address-row > span:last-child {
+  line-height: 1.6;
+}
+
+
+
+/* Project card */
+.project-card {
+    padding: 0 !important;
+    overflow: hidden;
+    border-radius: 24px;
+}
+
+/* Image container */
+.project-card .project-thumb {
+    width: 100%;
+    height: 120px;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    flex-shrink: 0;
+    line-height: 0;
+    background: transparent;
+}
+
+/* Project image */
+.project-card .project-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Keep title section unchanged */
+.project-card > div:last-child {
+    padding: var(--gutter-md, 16px);
+}
+
+
     /* ========================================
        Glassmorphism Design System
        ======================================== */
@@ -1219,6 +1292,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       .glass-btn-secondary-light:hover {
         transform: none;
       }
+    
     }
   </style>
 </head>
@@ -1308,14 +1382,39 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </a>
 
-        <a href="#work" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="glass-card flex flex-col text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <!-- <a href="#work" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="glass-card flex flex-col text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
           <div class="project-thumb h-28 w-full">
-            <img src="project-sop.jpeg" alt="SOP Management Web Application dashboard" loading="lazy">
+            <img src="project-sop.png" alt="SOP Management Web Application dashboard" loading="lazy">
           </div>
           <div class="relative z-10 p-gutter-md flex items-center">
             <h2 class="font-label text-label-md text-on-surface" data-design-text-token="label-md">SOP Management Web Application</h2>
           </div>
-        </a>
+        </a> -->
+
+
+<a href="#work"
+   data-component-id="card-interactive"
+   data-component-type="card"
+   data-component-variant="interactive"
+   class="glass-card project-card flex flex-col text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+
+    <div class="project-thumb">
+        <img
+            src="project-sop.png"
+            alt="SOP Management Web Application dashboard"
+            loading="lazy"
+        >
+    </div>
+
+    <div class="relative z-10 p-gutter-md flex items-center">
+        <h2 class="font-label text-label-md text-on-surface"
+            data-design-text-token="label-md">
+            SOP Management Web Application
+        </h2>
+    </div>
+
+</a>
+
 
         
 
@@ -1536,18 +1635,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </p>
 
           <div class="flex flex-col gap-gutter-md w-full pt-gutter-lg border-t border-outline-subtle/60">
-            <div class="contact-info-row flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+            <!-- <div class="contact-info-row flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
               <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">mail</span>
               <a href="mailto:arvinsoftwarellp@gmail.com" class="hover:text-primary transition-colors duration-300" data-design-text-token="body-md">arvinsoftwarellp@gmail.com</a>
             </div>
             <div class="contact-info-row flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
               <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">call</span>
               <span data-design-text-token="body-md">8019813438</span>
-            </div>
-            <div class="contact-info-row flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+            </div> -->
+            <!-- <div class="contact-info-row flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
               <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">location_on</span>
               <span data-design-text-token="body-md">NO 246/3, Balaji Service Station, 9th main road, Banasawadi, Bengaluru district, Bengaluru Urban, Karnataka, 560043</span>
-            </div>
+            </div> -->
+
+
+<div class="contact-info-row flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+  <span class="material-symbols-outlined contact-icon" aria-hidden="true">mail</span>
+  <span>arvinsoftwarellp@gmail.com</span>
+</div>
+
+<div class="contact-info-row flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+  <span class="material-symbols-outlined contact-icon" aria-hidden="true">call</span>
+  <span>8019813438</span>
+</div>
+
+<div class="contact-info-row address-row flex items-start gap-gutter-sm font-body text-body-md text-on-surface">
+  <span class="material-symbols-outlined contact-icon address-icon" aria-hidden="true">location_on</span>
+  <span>NO 246/3, Balaji Service Station, 9th main road, Banasawadi, Bengaluru district, Bengaluru Urban, Karnataka, 560043</span>
+</div>
+
           </div>
         </div>
 
