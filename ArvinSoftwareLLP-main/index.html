@@ -3,6 +3,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Arvin Software LLP — Thoughtfully Engineered Digital Products</title>
   <link rel="shortcut icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -1055,6 +1057,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       background: linear-gradient(90deg, transparent, rgba(149, 125, 255, 0.4), transparent);
     }
 
+    #footer-copyright {
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    #footer-copyright .font-semibold {
+      font-weight: 500;
+    }
+
+    #footer-copyright .separator {
+      color: rgba(166, 169, 199, 0.6);
+      margin: 0 4px;
+    }
+
+    @media (min-width: 768px) {
+      #footer-copyright {
+        flex-wrap: nowrap;
+      }
+    }
+
     .pill-glass {
       background: rgba(255, 255, 255, 0.1);
       backdrop-filter: blur(10px);
@@ -1295,6 +1319,238 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     
     }
+
+/* Leadership team - optimized card dimensions */
+
+/* =====================================
+   Compact Leadership Team Cards
+===================================== */
+
+.leadership-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 260px));
+    justify-content: center;
+    gap: 28px;
+    width: 100%;
+    max-width: 900px;
+    margin: 55px auto 0;
+}
+
+.leadership-card {
+    width: 100%;
+    max-width: 260px;
+    min-width: 0;
+    min-height: 290px;
+    padding: 24px 16px 20px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: visible;
+}
+
+/* Circular profile photo */
+
+.leadership-avatar {
+    width: 145px;
+    height: 145px;
+    min-width: 145px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #F4EEFF;
+    border: 4px solid rgba(255,255,255,0.9);
+    box-shadow: 0 5px 18px rgba(15,19,42,0.12);
+    margin-bottom: 18px;
+}
+
+.leadership-avatar img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Name and designation */
+
+.leadership-info {
+    width: 100%;
+    text-align: center;
+}
+
+.leadership-info h4 {
+    font-family: "Sora", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 6px;
+    color: #161A31;
+}
+
+.leadership-info p {
+    font-family: "Lato", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #5B1EF6;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .leadership-grid {
+        grid-template-columns: repeat(2, minmax(0, 260px));
+        gap: 22px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .leadership-grid {
+        grid-template-columns: minmax(0, 280px);
+        gap: 20px;
+        margin-top: 35px;
+    }
+
+    .leadership-card {
+        max-width: 280px;
+        min-height: 270px;
+        margin: 0 auto;
+    }
+
+    .leadership-avatar {
+        width: 135px;
+        height: 135px;
+        min-width: 135px;
+    }
+}
+
+
+/* Consistent project card dimensions */
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 24px;
+}
+
+/* Equal image containers */
+
+.project-card .project-thumb {
+    width: 100%;
+    height: 140px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.project-card .project-thumb img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Equal title sections */
+
+.project-card .project-info {
+    flex: 1;
+    min-height: 88px;
+}
+
+/* Mobile */
+
+@media (max-width: 639px) {
+    .project-card .project-thumb {
+        height: 150px;
+    }
+
+    .project-card .project-info {
+        min-height: 75px;
+    }
+}
+
+
+/* explore work card */
+.project-cta {
+    min-height: 228px;
+    width: 100%;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #7437F5, #4B13D8);
+    display: flex;
+    justify-content: flex-end;
+    overflow: hidden;
+}
+
+
+.leadership-linkedin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin-top: 14px;
+    border: 1px solid #D9A441;
+    border-radius: 50%;
+    color: #D9A441;
+    font-size: 15px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.leadership-linkedin:hover {
+    background: #D9A441;
+    color: white;
+    transform: translateY(-2px);
+}
+
+
+
+
+
+/* Footer background watermark */
+
+
+/* ARVIN SOFTWARES LLP - Footer Watermark */
+
+.glass-footer {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.glass-footer::before {
+    content: "ARVIN SOFTWARES LLP";
+    
+
+    position: absolute;
+    top: 2px;
+    left: 10px;
+
+    width: max-content;
+
+    font-family: Arial, sans-serif;
+    font-size: clamp(65px, 12vw, 100px);
+    font-weight: 900;
+    letter-spacing: -5px;
+    line-height: 1;
+
+    color: rgba(255, 255, 255, 0.035);
+
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+
+    z-index: -1;
+}
+
+
+
+
   </style>
 </head>
 <body class="min-h-[1024px] bg-transparent text-on-surface font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -1302,7 +1558,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <!-- Hero & Header Band -->
   <div class="hero-surface text-on-navy-dark">
     <div class="hero-media-layer" aria-hidden="true">
-      <img class="hero-bg-image" src="hero.png" alt="">
+      <picture>
+        <source srcset="hero-mobile.jpeg" media="(max-width: 767px)">
+        <img class="hero-bg-image" src="hero.png" alt="">
+      </picture>
       <div class="hero-scrim"></div>
     </div>
 
@@ -1316,6 +1575,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <a href="#about" class="site-nav-link">About us</a>
         <a href="#work" class="site-nav-link">Our Work</a>
         <a href="#services" class="site-nav-link">Services</a>
+        <a href="#careers" class="site-nav-link">Careers</a>
         <a href="#contact" class="site-nav-link">Contact</a>
       </nav>
       <div class="site-nav-actions">
@@ -1331,6 +1591,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <a href="#about" class="site-nav-link">About</a>
       <a href="#work" class="site-nav-link">Our Work</a>
       <a href="#services" class="site-nav-link">Services</a>
+      <a href="#careers" class="site-nav-link">Careers</a>
       <a href="#contact" class="site-nav-link">Contact</a>
       <a href="#contact" class="glass-btn-primary site-nav-cta rounded-full font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lavender-glow">
         <span class="relative z-10 font-label text-label-lg">Get in Touch</span>
@@ -1370,60 +1631,74 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </section>
   </div>
 
-  <main>
-    <!-- Our Work Strip (overlapping Hero & About) -->
-    <section id="work" aria-label="Our work" class="relative z-10 -mt-24 max-w-[1140px] mx-auto px-gutter-xl">
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
-        <a href="#work" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="glass-card flex flex-col text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          <div class="project-thumb h-28 w-full">
-            <img src="project-wow.jpeg" alt="Bus Booking and Transportation Platform" loading="lazy">
-          </div>
-          <div class="relative z-10 p-gutter-md flex items-center">
-            <h2 class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Bus Booking &amp; Transportation Platform</h2>
-          </div>
-        </a>
+ 
+<main>
+  <section id="work" aria-label="Our work"
+    class="relative z-10 -mt-24 max-w-[1140px] mx-auto px-gutter-xl w-full">
 
-        <!-- <a href="#work" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="glass-card flex flex-col text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          <div class="project-thumb h-28 w-full">
-            <img src="project-sop.png" alt="SOP Management Web Application dashboard" loading="lazy">
-          </div>
-          <div class="relative z-10 p-gutter-md flex items-center">
-            <h2 class="font-label text-label-md text-on-surface" data-design-text-token="label-md">SOP Management Web Application</h2>
-          </div>
-        </a> -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch w-full">
 
+      <!-- WoW Bus Project -->
+      <a href="#work"
+        data-component-id="card-interactive"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="glass-card project-card flex flex-col text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary w-full">
 
-<a href="#work"
-   data-component-id="card-interactive"
-   data-component-type="card"
-   data-component-variant="interactive"
-   class="glass-card project-card flex flex-col text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <div class="project-thumb">
+          <img
+            src="project-wow.jpeg"
+            alt="WoW Bus - Bus Booking and Transportation Platform"
+            loading="lazy">
+        </div>
 
-    <div class="project-thumb">
-        <img
-            src="project-sop.png"
-            alt="SOP Management Web Application dashboard"
-            loading="lazy"
-        >
-    </div>
-
-    <div class="relative z-10 p-gutter-md flex items-center">
-        <h2 class="font-label text-label-md text-on-surface"
+        <div class="project-info relative z-10 p-gutter-md flex items-center">
+          <h2 class="font-label text-label-md text-on-surface"
             data-design-text-token="label-md">
-            SOP Management Web Application
+            WoW Bus - Bus Booking &amp; Transportation Platform
+          </h2>
+        </div>
+      </a>
+
+
+      <!-- Madam Chocolate Project -->
+      <a href="#work"
+        data-component-id="card-interactive"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="glass-card project-card flex flex-col text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary w-full">
+
+        <div class="project-thumb">
+          <img
+            src="project-sop.png"
+            alt="Madam Chocolate - SOP Management Web Application"
+            loading="lazy">
+        </div>
+
+        <div class="project-info relative z-10 p-gutter-md flex items-center">
+          <h2 class="font-label text-label-md text-on-surface"
+            data-design-text-token="label-md">
+            Madam Chocolate - SOP Management Web Application
+          </h2>
+        </div>
+      </a>
+      <!-- Explore Our Work Card -->
+<a href="#work"
+   class="glass-card project-cta flex flex-col justify-end w-full">
+
+    <div class="relative z-10 p-gutter-md">
+        <h2 class="font-label text-label-md text-black">
+            Explore Our Work →
         </h2>
     </div>
 
 </a>
+    </div>
+  </section>
+</main>
 
 
-        
-
-        <a href="#services" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="art-violet-card flex flex-col justify-end rounded-xl text-on-primary p-gutter-md min-h-[164px] transition-transform duration-300 ease-out hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lavender-glow">
-          <span class="font-label text-label-md text-on-primary" data-design-text-token="label-md">Explore Our Work →</span>
-        </a>
-      </div>
-    </section>
+    
 
     <!-- About Us Section -->
     <section id="about" class="section-clear py-section-lg relative">
@@ -1616,6 +1891,161 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </section>
 
+    <!-- Careers Section -->
+    
+<section id="Leaders" class="section-clear py-section-lg relative">
+  <div class="bg-ambient-orbs opacity-40" aria-hidden="true">
+    <div class="orb orb-2" style="top: 10%; right: -5%; width: 320px; height: 320px;"></div>
+  </div>
+
+  <div class="relative z-10 max-w-[1140px] mx-auto px-gutter-xl">
+
+    <!-- Careers Introduction -->
+    <span
+      class="block font-label text-label-sm uppercase text-primary mb-4"
+      data-design-text-token="label-sm">
+Our Team Members
+    </span>
+
+    <!-- Leadership Team -->
+    <h3 class="font-title text-title-md text-on-surface mb-1"
+        data-design-text-token="title-md">
+     
+    </h3>
+
+    <h2 class="font-headline text-headline-lg text-on-surface text-balance mb-0"
+        data-design-text-token="headline-lg">
+Meet our Experts    
+</h2>
+
+    <p class="font-body text-on-surface-variant text-pretty mt-0 mb-10"
+       style="font-size: 18px; font-weight: 400; line-height: 1.6;">
+      Every great vision begins with people who dare to think differently.
+    </p>
+
+
+      
+
+<div class="leadership-grid">
+
+  <!-- Vishal -->
+  <div class="glass-card leadership-card">
+    <div class="leadership-avatar">
+      <img
+        src="assets/images/team/vishal.jpg"
+        alt="Vishal - Head of Business"
+        onerror="this.style.display='none'"
+      >
+    </div>
+
+    <div class="leadership-info">
+      <h4>Vishal</h4>
+      <p>Head of Business</p>
+      <a href="https://www.linkedin.com/in/PROFILE-URL/"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="leadership-linkedin"
+   aria-label="Vishal LinkedIn profile">
+    <i class="fab fa-linkedin-in"></i>
+</a>
+    </div>
+  </div>
+
+  <!-- Naveen -->
+  <div class="glass-card leadership-card">
+    <div class="leadership-avatar">
+      <img
+        src="Naveen.jpeg"
+        alt="Naveen Kumar B R - Head of Technology"
+        onerror="this.style.display='none'"
+      >
+    </div>
+
+    <div class="leadership-info">
+      <h4>Naveen Kumar B R</h4>
+      <p>Head of Technology</p>
+      <a href="https://www.linkedin.com/in/naveen-bathigounivari-b8ba6116a/"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="leadership-linkedin"
+   aria-label="Naveen LinkedIn profile">
+    <i class="fab fa-linkedin-in"></i>
+</a>
+    </div>
+  </div>
+
+  <!-- Akash -->
+  <div class="glass-card leadership-card">
+    <div class="leadership-avatar">
+      <img
+        src="akash.jpeg"
+        alt="Akash Murthy T S - Head of Development"
+        onerror="this.style.display='none'"
+      >
+    </div>
+
+    <div class="leadership-info">
+      <h4>Akash Murthy T S</h4>
+      <p>Head of Development</p>
+      <a href="https://www.linkedin.com/in/PROFILE-URL/"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="leadership-linkedin"
+   aria-label="Akash LinkedIn profile">
+    <i class="fab fa-linkedin-in"></i>
+</a>
+    </div>
+  </div>
+
+</div>
+
+
+        <!-- Internship Opportunities -->
+        <div class="mt-section-lg" section id="careers">
+          <span class="font-label text-label-sm uppercase text-primary mb-gutter-lg" data-design-text-token="label-sm">CAREER OPPORTUNITIES</span>
+          <h2 class="font-headline text-headline-lg text-on-surface text-balance mb-0" data-design-text-token="headline-lg">
+            Your First Step Towards What's Next.
+          </h2>
+          <p class="font-body text-on-surface-variant text-pretty mt-0 mb-gutter-xl" style="font-size: 18px; font-weight: 400; line-height: 1.6;">
+            Don't Just Prepare For The Future. Start Building It.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <div class="glass-card text-on-surface p-gutter-lg">
+              <span class="font-label text-label-sm uppercase text-primary mb-gutter-xs" data-design-text-token="label-sm">Engineering</span>
+              <h4 class="font-headline text-headline-sm text-on-surface mb-gutter-sm" data-design-text-token="headline-sm">Mobile Application Development Intern</h4>
+              <!-- <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Project: Bus Booking Platform</p> -->
+            </div>
+            <div class="glass-card text-on-surface p-gutter-lg">
+              <span class="font-label text-label-sm uppercase text-primary mb-gutter-xs" data-design-text-token="label-sm">Engineering</span>
+              <h4 class="font-headline text-headline-sm text-on-surface mb-gutter-sm" data-design-text-token="headline-sm">Backend Development Intern</h4>
+              <!-- <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Project: Bus Booking Platform</p> -->
+            </div>
+            <div class="glass-card text-on-surface p-gutter-lg">
+              <span class="font-label text-label-sm uppercase text-primary mb-gutter-xs" data-design-text-token="label-sm">Engineering</span>
+              <h4 class="font-headline text-headline-sm text-on-surface mb-gutter-sm" data-design-text-token="headline-sm">Frontend Development Intern</h4>
+              <!-- <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Project: Bus Booking Platform</p> -->
+            </div>
+            <div class="glass-card text-on-surface p-gutter-lg">
+              <span class="font-label text-label-sm uppercase text-primary mb-gutter-xs" data-design-text-token="label-sm">Quality Assurance</span>
+              <h4 class="font-headline text-headline-sm text-on-surface mb-gutter-sm" data-design-text-token="headline-sm">Software Testing / QA Intern</h4>
+              <!-- <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Project: Shared support for both projects</p> -->
+            </div>
+            <div class="glass-card text-on-surface p-gutter-lg">
+              <span class="font-label text-label-sm uppercase text-primary mb-gutter-xs" data-design-text-token="label-sm">Data Engineering</span>
+              <h4 class="font-headline text-headline-sm text-on-surface mb-gutter-sm" data-design-text-token="headline-sm">Database / Data Engineering Intern</h4>
+              <!-- <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Project: Shared support for both projects</p> -->
+            </div>
+            <div class="glass-card text-on-surface p-gutter-lg">
+              <span class="font-label text-label-sm uppercase text-primary mb-gutter-xs" data-design-text-token="label-sm">Engineering</span>
+              <h4 class="font-headline text-headline-sm text-on-surface mb-gutter-sm" data-design-text-token="headline-sm">Cloud & DevOps Intern</h4>
+              <!-- <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Project: Bus Booking Platform</p> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Contact Us Section -->
     <section id="contact" class="section-clear py-section-lg relative">
       <div class="bg-ambient-orbs opacity-50" aria-hidden="true">
@@ -1657,7 +2087,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 <div class="contact-info-row flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
   <span class="material-symbols-outlined contact-icon" aria-hidden="true">call</span>
-  <span>8019813438</span>
+  <span>+91 91879 28944</span>
 </div>
 
 <div class="contact-info-row address-row flex items-start gap-gutter-sm font-body text-body-md text-on-surface">
@@ -1715,7 +2145,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <!-- Footer -->
   <footer class="glass-footer text-on-navy-dark py-section">
     <div class="relative z-10 max-w-[1140px] mx-auto px-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
-      <div class="md:col-span-5">
+      <div class="md:col-span-4">
         <a href="#top" class="inline-flex items-center justify-center rounded-xl mb-gutter-sm" aria-label="Arvin Software LLP — back to top">
           <img src="LOgoF.png" alt="Arvin Software LLP Logo" class="w-[200px] max-w-full h-auto object-contain">
         </a>
@@ -1732,6 +2162,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-navy-muted">
           <li><a href="#about" class="hover:text-on-navy-dark transition-colors duration-300" data-design-text-token="body-sm">About Us</a></li>
           <li><a href="#services" class="hover:text-on-navy-dark transition-colors duration-300" data-design-text-token="body-sm">Our Services</a></li>
+          <li><a href="#careers" class="hover:text-on-navy-dark transition-colors duration-300" data-design-text-token="body-sm">Careers</a></li>
           <li><a href="#work" class="hover:text-on-navy-dark transition-colors duration-300" data-design-text-token="body-sm">Our Work</a></li>
         </ul>
       </div>
@@ -1739,29 +2170,49 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="md:col-span-2">
         <h3 class="font-label text-label-md text-on-navy-dark mb-gutter-md" data-design-text-token="label-md">Projects</h3>
         <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-navy-muted">
-          <li><a href="#work" class="hover:text-on-navy-dark transition-colors duration-300" data-design-text-token="body-sm">SOP Management Web Application</a></li>
-          <li><a href="#work" class="hover:text-on-navy-dark transition-colors duration-300" data-design-text-token="body-sm">Bus Booking &amp; Transportation Platform</a></li>
+          <li><a href="#work" class="hover:text-on-navy-dark transition-colors duration-300" data-design-text-token="body-sm">Madam Chocolate - SOP Management Web Application</a></li>
+          <li><a href="#work" class="hover:text-on-navy-dark transition-colors duration-300" data-design-text-token="body-sm">WoW Bus - Bus Booking &amp; Transportation Platform</a></li>
         </ul>
       </div>
 
-      <div class="md:col-span-3">
+      <div class="md:col-span-2">
         <h3 class="font-label text-label-md text-on-navy-dark mb-gutter-md" data-design-text-token="label-md">Connect</h3>
         <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-navy-muted">
-          <li><a href="mailto:arvinsoftwarellp@gmail.com" class="hover:text-on-navy-dark transition-colors duration-300" data-design-text-token="body-sm">arvinsoftwarellp@gmail.com</a></li>
-          <li data-design-text-token="body-sm">8019813438</li>
+          <li><a href="mailto:Arvinsoftwarellp@gmail.com" class="hover:text-on-navy-dark transition-colors duration-300" data-design-text-token="body-sm">Arvinsoftwarellp@gmail.com</a></li>
+          <li><a href="tel:+919187928944" class="hover:text-on-navy-dark transition-colors duration-300" data-design-text-token="body-sm">+91 91879 28944</a></li>
           <li data-design-text-token="body-sm">NO 246/3, Balaji Service Station, 9th main road, Banasawadi, Bengaluru district, Bengaluru Urban, Karnataka, 560043</li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-2">
+        <h3 class="font-label text-label-md text-on-navy-dark mb-gutter-md" data-design-text-token="label-md">Legal</h3>
+        <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-navy-muted">
+          <li><a href="privacy-policy.html" class="hover:text-on-navy-dark transition-colors duration-300" data-design-text-token="body-sm">Privacy Policy</a></li>
+          <li><a href="terms-and-conditions.html" class="hover:text-on-navy-dark transition-colors duration-300" data-design-text-token="body-sm">Terms & Conditions</a></li>
         </ul>
       </div>
     </div>
 
     <div class="relative z-10 max-w-[1140px] mx-auto px-gutter-xl mt-gutter-xl pt-gutter-lg border-t border-white/10">
-      <p class="font-body text-body-sm text-navy-muted" data-design-text-token="body-sm">
+      <p id="footer-copyright" class="font-body text-body-sm text-navy-muted" data-design-text-token="body-sm">
         © 2026 Arvin Software LLP. All rights reserved.
       </p>
     </div>
   </footer>
 
   <script>
+    /* Company constants for centralized configuration */
+    var COMPANY = {
+      name: 'Arvin Software LLP',
+      llpin: 'ACY-8777',
+      gstin: '29ACOFA6499H1ZL',
+      phone: '+91 91879 28944',
+      phoneLink: 'tel:+919187928944',
+      email: 'Arvinsoftwarellp@gmail.com',
+      emailLink: 'mailto:Arvinsoftwarellp@gmail.com',
+      address: 'NO 246/3, Balaji Service Station, 9th main road, Banasawadi, Bengaluru district, Bengaluru Urban, Karnataka, 560043'
+    };
+
     (function () {
       var nav = document.getElementById('site-nav');
       if (!nav) return;
@@ -1796,6 +2247,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           if (e.key === 'Escape') setMenu(false);
         });
       }
+
+      /* Dynamic copyright year and legal info rendering */
+      var renderCopyright = function () {
+        var copyrightEl = document.getElementById('footer-copyright');
+        if (!copyrightEl) return;
+        var currentYear = new Date().getFullYear();
+        var isMobile = window.innerWidth < 768;
+        copyrightEl.innerHTML = [
+          '<span>© ' + currentYear + ' ' + COMPANY.name + '. All rights reserved.</span>',
+          isMobile ? '' : '<span class="separator">|</span>',
+          '<span class="font-semibold">LLPIN: ' + COMPANY.llpin + '</span>',
+          isMobile ? '' : '<span class="separator">|</span>',
+          '<span class="font-semibold"> GSTIN: ' + COMPANY.gstin + '</span>'
+        ].filter(Boolean).join('');
+      };
+      renderCopyright();
+      window.addEventListener('resize', renderCopyright);
     })();
   </script>
 
